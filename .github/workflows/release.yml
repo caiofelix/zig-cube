@@ -1,0 +1,30 @@
+# .github/workflows/release.yml no repo caiofelix/zig-cube
+# Publica cube-dist.zip como asset da Release quando uma tag v* é empurrada.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: zig build test --build-file zig/build.zig
+      - run: npm run build
+      - name: Empacota o dist
+        run: cd dist && zip -r ../cube-dist.zip .
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: cube-dist.zip
+
