@@ -168,12 +168,12 @@ pub fn build(b: *std.Build) void {
 
     const install_wasm_web = b.addInstallFileWithDir(
         wasm_lib.getEmittedBin(),
-        .{ .custom = "../../public/cube" },
+        .{ .custom = "../../public" },
         "cube.wasm",
     );
     b.getInstallStep().dependOn(&install_wasm_web.step);
 
-    const wasm_step = b.step("wasm", "Build stripped public/cube/cube.wasm for the 3D browser UI");
+    const wasm_step = b.step("wasm", "Build stripped public/cube.wasm for the 3D browser UI");
     wasm_step.dependOn(&install_wasm_web.step);
 
     // Just like flags, top level steps are also listed in the `--help` menu.

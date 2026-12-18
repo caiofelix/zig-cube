@@ -1,0 +1,21 @@
+{
+  "name": "zig-cube",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zig WebAssembly Rubik's cube — 2x2 64-bit and 3x3 128-bit bitboard engine with solvers",
+  "scripts": {
+    "wasm": "zig build wasm --build-file zig/build.zig",
+    "test:zig": "zig build test --build-file zig/build.zig",
+    "dev": "npm run wasm && vite",
+    "build": "npm run wasm && vite build",
+    "preview": "vite preview --port 8080"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0",
+    "vite-plugin-html-minifier": "^1.0.5"
+  }
+}
